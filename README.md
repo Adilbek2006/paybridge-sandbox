@@ -27,6 +27,12 @@ Supervisor: Kamila Islyamovna Tanyrbergenova, Senior Lecturer
 - Docker Compose
 - GitHub Actions (CI)
 
+## Documentation
+
+All sections are listed in [docs/00-index.md](docs/00-index.md): charter, proposal, relevance
+evidence, literature review, existing systems, technology comparison, requirements,
+architecture, verification plan. AI use is disclosed in [docs/ai-use-statement.md](docs/ai-use-statement.md).
+
 ## Project management
 
 Tasks tracked in YouTrack (project DIP).
