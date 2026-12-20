@@ -40,27 +40,34 @@ the number of businesses that must accept online payments is growing.
 
 ## 2.3 Discussions with potential users (interviews)
 
-**Plan.** 3–5 semi-structured interviews (20–30 minutes each) with:
+**Status for PA1: interviews have not been conducted.** At this stage the relevance of the
+project rests on two kinds of evidence that are fully documented and checkable: analysis of
+the official provider documentation (Section 2.1, findings F1, F2) and public data and
+literature (Sections 2.1–2.2, findings F3, F4). No interview data is reported in this
+submission, and no requirement is justified by interview results.
 
-| # | Role (target user group) | Organisation type | Status |
-|---|---|---|---|
-| I1 | Backend developer who has integrated a payment provider | E-commerce / fintech company | Not yet conducted |
-| I2 | Backend or full-stack developer | Small SaaS / startup | Not yet conducted |
-| I3 | QA engineer who tests payment flows | IT company | Not yet conducted |
-| I4 | Owner or IT person of a small online shop | Small business | Not yet conducted |
-| I5 (optional) | Instructor of a backend / web development course | University | Optional, not yet conducted |
+Because no user has confirmed them yet, the user-facing statements A1–A4 remain
+**assumptions** (Section 2.4). This is a known limitation of the current evidence and is
+recorded as risk R10 in Section 10.5.
 
-The interview guide and the record template are in `docs/evidence/interview-guide.md`.
-Each interview is recorded as a separate file `docs/evidence/interview-I<n>.md`
-(anonymised, with the participant's consent).
+**Planned validation.** The interview guide and the record template are ready in
+`docs/evidence/interview-guide.md`. The planned participants are:
 
-**Status on 21.10.2026.** No interviews have been conducted yet. The interview guide and
-the record template are ready. Interviews I1–I4 are planned for 22.10–20.11.2026 (YouTrack
-DIP-4, risk R10 in Section 10). Their results — one anonymised record per participant and a
-table showing, for each hypothesis H1–H5, whether it was confirmed — will be reported at
-Milestone 1 (21.11.2026).
+| # | Role (target user group) | Organisation type |
+|---|---|---|
+| I1 | Backend developer who has integrated a payment provider | E-commerce / fintech company |
+| I2 | Backend or full-stack developer | Small SaaS / startup |
+| I3 | QA engineer who tests payment flows | IT company |
+| I4 | Owner or IT person of a small online shop | Small business |
 
-Hypotheses to be tested by the interviews:
+If interviews are conducted later, each will be recorded as a separate anonymised file
+`docs/evidence/interview-I<n>.md` together with a table showing whether each hypothesis
+H1–H5 was confirmed, rejected or remained unclear. Independently of the interviews, the
+usability walkthrough with 3–5 participants (metric M6, Section 9.3) and the comparison with
+the direct-integration baseline (metric M5, Section 9.5) will provide user-based and measured
+evidence at the evaluation stage.
+
+Hypotheses to be tested:
 
 | Hypothesis | Related assumption |
 |---|---|
@@ -70,9 +77,9 @@ Hypotheses to be tested by the interviews:
 | H4. Reproducing declines / timeouts in provider sandboxes is difficult | A4 |
 | H5. A single dashboard of transactions and webhook deliveries would be useful | — |
 
-Until the interviews are completed, A1–A4 remain **assumptions**. Section 2.5 shows which
-evidence each requirement relies on: FR-08…FR-13 are already supported by verified findings
-F1, F2 and F4, so they do not depend on the interview results.
+Section 2.5 shows which evidence each requirement relies on: the core reliability
+requirements FR-08…FR-13 are supported by verified findings F1, F2 and F4 and therefore do
+not depend on interview results.
 
 ## 2.4 Verified findings vs. assumptions
 
