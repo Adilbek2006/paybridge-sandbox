@@ -53,18 +53,30 @@ avoided by using provider-hosted payment pages, PayBridge never receives card nu
 
 ## 3.7 Summary table
 
-| # | Source | Key finding | Use in PayBridge |
-|---|---|---|---|
-| S1 | Fielding (2000) | REST architectural constraints | API design basis |
-| S2 | Kotstein & Bogner (2021) | 28 REST rules highly important | Naming and status codes |
-| S3 | Bogner et al. (2023) | Rule violations reduce understandability | OpenAPI review checklist |
-| S4 | Coblenz et al. (2023) | Design-first specs reduce errors | Design-first approach |
-| S5 | Golmohammadi et al. (2023) | External deps hinder testing | Mock provider |
-| S6 | Kim et al. (2022) | Tool coverage still limited | Hand-written acceptance tests |
-| S7 | Laigner et al. (2021) | Async events cause inconsistency | Outbox pattern |
-| S8 | Blinowski et al. (2022) | Monolith better for small systems | Modular monolith |
-| S9 | Daraghmi et al. (2022) | Enhanced saga higher throughput | Compensation logic |
-| S10 | Garcia-Molina & Salem (1987) | Saga pattern | Payment workflow |
-| S11 | Helland (2012) | Idempotence is a design requirement | Idempotency-Key |
-| S12 | Rastogi et al. (2023) | Open banking APIs support inclusion | Relevance argument |
-| S13 | Adireddy (2024) | Keys + reconciliation reduce duplicates | Supporting evidence |
+| # | Source | Key finding | Limitations | Use in PayBridge |
+|---|---|---|---|---|
+| S1 | Fielding (2000) | REST architectural constraints | Describes an architectural style, not concrete rules for JSON/HTTP APIs; no empirical evaluation | API design basis |
+| S2 | Kotstein & Bogner (2021) | 28 REST rules highly important | Expert opinion (Delphi) from a small panel, not measured effect on real APIs | Naming and status codes |
+| S3 | Bogner et al. (2023) | Rule violations reduce understandability | Controlled experiment on small API snippets with a limited set of rules; may not generalise to large APIs | OpenAPI review checklist |
+| S4 | Coblenz et al. (2023) | Design-first specs reduce errors | Qualitative interview study with a small sample; no quantitative measurement | Design-first approach |
+| S5 | Golmohammadi et al. (2023) | External deps hinder testing | Survey of research literature; most tools are research prototypes | Mock provider |
+| S6 | Kim et al. (2022) | Tool coverage still limited | Evaluated on open-source services, not payment APIs; tools change quickly | Hand-written acceptance tests |
+| S7 | Laigner et al. (2021) | Async events cause inconsistency | General microservice systems, not payment-specific; based on open-source repositories and a practitioner survey | Outbox pattern |
+| S8 | Blinowski et al. (2022) | Monolith better for small systems | Results depend on the chosen benchmark application and deployment setup | Modular monolith |
+| S9 | Daraghmi et al. (2022) | Enhanced saga higher throughput | Evaluated on a prototype, not in production payment systems | Compensation logic |
+| S10 | Garcia-Molina & Salem (1987) | Saga pattern | Database context that predates web APIs; assumes compensations are always possible (a captured payment can only be refunded) | Payment workflow |
+| S11 | Helland (2012) | Idempotence is a design requirement | Position paper without empirical data; gives principles, not an implementation | Idempotency-Key |
+| S12 | Rastogi et al. (2023) | Open banking APIs support inclusion | Policy/economics study in India; only indirect relevance to the technical design | Relevance argument |
+| S13 | Adireddy (2024) | Keys + reconciliation reduce duplicates | Practitioner paper without a rigorous evaluation; lower-ranked venue — used only as supporting evidence | Supporting evidence |
+
+## 3.8 Limitations taken into account by PayBridge
+
+- None of the sources evaluates a unified sandbox across several payment providers; the
+  benefit of PayBridge is therefore measured directly against a direct-integration baseline
+  (Section 9.5) instead of being assumed.
+- Saga compensation [S10] cannot "undo" a captured payment, so PayBridge models refunds as
+  new forward operations in the state machine instead of rollbacks.
+- Performance results [S8] depend on the setup, so PayBridge fixes its own measurement
+  conditions (Section 9.4) and does not rely on published numbers.
+- Expert and qualitative findings [S2, S4] are not proven effects, so they guide API style
+  but are not used as success criteria.
