@@ -1,49 +1,41 @@
-# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
-"""Idempotency store (FR-08). Owner: Adilbek.
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
+"""Idempotency on PostgreSQL (FR-08, NFR-02). Owner: Adilbek.
 
-Prototype keeps keys in memory guarded by a lock. The production version uses the
-`idempotency_keys` table with a unique (merchant_id, key) constraint (ADR-002).
+The key and the payment are written in ONE transaction. A second request with the same key
+waits on the primary key until the first one commits, then returns the stored answer. If the
+process crashes, both are rolled back and the client can safely retry.
 """
 import hashlib
 import json
-import threading
-from dataclasses import dataclass, field
+from collections.abc import Callable
 
-
-@dataclass
-class StoredResponse:
-    request_hash: str
-    status_code: int | None = None
-    body: dict | None = None
-    done: threading.Event = field(default_factory=threading.Event)
+import psycopg
+from psycopg.types.json import Jsonb
 
 
 class IdempotencyConflict(Exception):
     """Same key reused with a different request body."""
 
 
-class IdempotencyStore:
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._items: dict[tuple[str, str, str], StoredResponse] = {}
+def hash_request(body: dict) -> str:
+    return hashlib.sha256(json.dumps(body, sort_keys=True, default=str).encode()).hexdigest()
 
-    @staticmethod
-    def hash_request(body: dict) -> str:
-        return hashlib.sha256(json.dumps(body, sort_keys=True, default=str).encode()).hexdigest()
 
-    def reserve(self, merchant_id: str, endpoint: str, key: str, request_hash: str) -> tuple[bool, StoredResponse]:
-        """Returns (is_new, entry). Only the first caller gets is_new=True."""
-        with self._lock:
-            entry = self._items.get((merchant_id, endpoint, key))
-            if entry is None:
-                entry = StoredResponse(request_hash=request_hash)
-                self._items[(merchant_id, endpoint, key)] = entry
-                return True, entry
-        if entry.request_hash != request_hash:
-            raise IdempotencyConflict()
-        entry.done.wait(timeout=30)
-        return False, entry
-
-    def complete(self, entry: StoredResponse, status_code: int, body: dict) -> None:
-        entry.status_code, entry.body = status_code, body
-        entry.done.set()
+def run_once(conn: psycopg.Connection, merchant_id: str, endpoint: str, key: str, body: dict,
+             action: Callable[[], tuple[int, dict]]) -> tuple[int, dict]:
+    request_hash, where = hash_request(body), (merchant_id, endpoint, key)
+    with conn.transaction():
+        is_new = conn.execute(
+            "INSERT INTO idempotency_keys (merchant_id, endpoint, key, request_hash) VALUES (%s, %s, %s, %s) "
+            "ON CONFLICT DO NOTHING", (*where, request_hash)).rowcount == 1
+        if not is_new:
+            stored_hash, code, response = conn.execute(
+                "SELECT request_hash, response_code, response_body FROM idempotency_keys "
+                "WHERE merchant_id = %s AND endpoint = %s AND key = %s", where).fetchone()
+            if stored_hash != request_hash:
+                raise IdempotencyConflict()
+            return code, response
+        code, response = action()
+        conn.execute("UPDATE idempotency_keys SET response_code = %s, response_body = %s "
+                     "WHERE merchant_id = %s AND endpoint = %s AND key = %s", (code, Jsonb(response), *where))
+        return code, response

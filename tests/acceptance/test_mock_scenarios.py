@@ -9,6 +9,7 @@ from tests.conftest import idem, payment_body
     ("success", 201, "succeeded"),
     ("decline", 201, "failed"),
     ("delayed_success", 201, "processing"),
+    ("duplicate_webhook", 201, "processing"),
     ("timeout", 502, None),
 ])
 def test_scenarios(client, auth, scenario, status_code, final):

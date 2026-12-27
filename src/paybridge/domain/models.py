@@ -1,4 +1,4 @@
-# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
+# AI-assisted: Claude (Anthropic), October 2026, and Claude Opus 5.6, 27.12.2026. See docs/ai-log.md
 """Domain models. Owner: Adilbek."""
 from datetime import datetime, timezone
 from typing import Literal
@@ -23,6 +23,11 @@ class CreatePaymentRequest(BaseModel):
     return_url: HttpUrl
     metadata: dict[str, str] = Field(default_factory=dict, max_length=20)
     mock_scenario: MockScenario | None = None
+
+
+class CreateMerchantRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    webhook_url: HttpUrl | None = None
 
 
 class RefundRequest(BaseModel):
