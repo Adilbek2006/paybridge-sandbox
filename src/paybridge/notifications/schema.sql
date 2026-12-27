@@ -1,3 +1,4 @@
+-- AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 -- Proof-of-concept subset of the data model (diagrams/src/06-er-model.puml).
 -- DIP-20 replaces this file with Alembic migrations.
 CREATE TABLE IF NOT EXISTS payments (

@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """Deterministic mock provider (FR-09). Owner: Nurbol.
 
 Prototype: scenarios resolve synchronously. In the next stage the provider will emit

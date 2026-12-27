@@ -119,5 +119,5 @@ The backlog is kept in YouTrack (project DIP, 37 tasks); a snapshot is in
 | 16 | DIP-35 Security checklist and SSRF protection | NFR-03 | M | Adilbek | 6 | S5 |
 | 17 | DIP-30 Admin dashboard | FR-16 | S | Adilbek | 12 | S4 |
 | 18 | DIP-37 Usability walkthrough with 3-5 developers | NFR-06 | S | Nurbol | 4 | S5 |
-| 19 | DIP-31 Reports and CSV export | FR-17 | S | Adilbek | 5 | S6 |
-| 20 | DIP-36 Reconciliation job | FR-19 | C | Nurbol | 6 | S6 |
+| 19 | DIP-31 Reports and CSV export | FR-17 | S | Adilbek | 5 | after the course |
+| 20 | DIP-36 Reconciliation job | FR-19 | C | Nurbol | 6 | after the course |

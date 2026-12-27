@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """FR-02, FR-03, FR-04, FR-06, FR-14 acceptance tests. Owner: Adilbek."""
 from tests.conftest import idem, payment_body
 

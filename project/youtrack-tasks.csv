@@ -29,10 +29,10 @@ DIP-27,Stripe adapter,Adilbek,Critical,M,10,Open,10,S3,FR-07 FR-10,DIP-18 DIP-25
 DIP-28,PayPal adapter,Nurbol,Critical,M,12,Open,12,S3,FR-07 FR-10,DIP-19 DIP-25
 DIP-29,Refunds on PostgreSQL with provider calls,Adilbek,Critical,M,6,Open,6,S3,FR-14,DIP-20 DIP-27
 DIP-30,Admin dashboard,Adilbek,Major,S,12,Open,12,S4,FR-16,DIP-26
-DIP-31,Reports and CSV export,Adilbek,Normal,S,5,Open,5,S6,FR-17,DIP-30
+DIP-31,Reports and CSV export,Adilbek,Normal,S,5,Open,5,after the course,FR-17,DIP-30
 DIP-32,Fault-injection and load test suite,Nurbol,Major,M,10,Open,10,S4,NFR-01 NFR-02,DIP-26
 DIP-33,Baseline client (direct integration),Nurbol,Major,M,8,Open,8,S5,M5,DIP-28
 DIP-34,PayBridge client and M5 measurement,Adilbek,Major,M,6,Open,6,S5,M5,DIP-27 DIP-28
 DIP-35,Security checklist and SSRF protection,Adilbek,Major,M,6,Open,6,S5,NFR-03,DIP-26
-DIP-36,Reconciliation job,Nurbol,Minor,C,6,Open,6,S6,FR-19,DIP-25
+DIP-36,Reconciliation job,Nurbol,Minor,C,6,Open,6,after the course,FR-19,DIP-25
 DIP-37,Usability walkthrough with 3-5 developers,Nurbol,Normal,S,4,Open,4,S5,NFR-06,DIP-21

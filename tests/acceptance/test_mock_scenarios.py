@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """FR-09: deterministic mock scenarios. Owner: Nurbol."""
 import pytest
 

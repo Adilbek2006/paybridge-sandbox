@@ -32,7 +32,7 @@ The allocation was revised compared with the initial project application ("Adilb
 frontend and reports; Nurbol — backend and microservices"). In an API-centric project the
 backend is the core, so both students now own a substantial and separately assessable part
 of the backend, and documentation is split evenly. Planned effort is balanced
-(remaining work: 77 h for Adilbek and 73 h for Nurbol).
+(remaining work: 83 h for Adilbek and 80 h for Nurbol).
 
 | Area | Responsible (R) | Reviewer |
 |---|---|---|
@@ -61,23 +61,26 @@ are still open on 27.12.2026. The schedule below replaces them. It follows the 1
 
 | Sprint | Course week | Dates | Goal | Adilbek | Nurbol | Hours A / N |
 |---|---|---|---|---|---|---|
-| S1 | 5 | 28.12 – 03.01 | Schema, CI, provider account spikes, async mock | DIP-18 (2), DIP-20 (6) | DIP-19 (2), DIP-21 (3), DIP-24 (6) | 8 / 11 |
+| S1 | 5 | 28.12 – 03.01 | Schema, CI, provider account spikes, async mock | DIP-18 (2), DIP-20 (6); introduction (4); chapter 1 (3) | DIP-19 (2), DIP-21 (3), DIP-24 (6); chapter 1 (3) | 15 / 14 |
 | S2 | 6 | 04.01 – 10.01 | Auth, idempotency, webhook ingest and outbox on PostgreSQL | DIP-22 (8), DIP-23 (8) | DIP-25 (8), DIP-26 (6) | 16 / 14 |
-| S3 | 7 | 11.01 – 17.01 | Stripe and PayPal adapters, refunds | DIP-27 (10), DIP-29 (6) | DIP-28 (12) | 16 / 12 |
-| S4 | 8 | 18.01 – 24.01 | Dashboard; load and fault-injection suite | DIP-30 (12) | DIP-32 (10) | 12 / 10 |
+| S3 | 7 | 11.01 – 17.01 | Stripe and PayPal adapters, refunds | DIP-27 (10), DIP-29 (6) | DIP-28 (12); chapter 1 (4) | 16 / 16 |
+| S4 | 8 | 18.01 – 24.01 | Dashboard; load and fault-injection suite; **pre-defense on 23.01** | DIP-30 (12); draft of chapters 2-3 (4) | DIP-32 (10); slides (4); draft of chapters 2-3 (2) | 16 / 16 |
 | S5 | 9 | 25.01 – 31.01 | Baseline comparison, security, usability | DIP-34 (6), DIP-35 (6) | DIP-33 (8), DIP-37 (4) | 12 / 12 |
-| S6 | 10 | 01.02 – 07.02 | CSV, reconciliation, final report and demo | DIP-31 (5), report and demo (8) | DIP-36 (6), report and demo (8) | 13 / 14 |
-| **Total** | | | | | | **77 / 73** |
+| S6 | 10 | 01.02 – 07.02 | Final course report and demo | course report and demo (8) | course report and demo (8) | 8 / 8 |
+| **Total** | | | | | | **83 / 80** |
 
 Numbers in brackets are remaining hours. DIP-20, DIP-21, DIP-25 and DIP-26 were reduced by 2, 3, 2 and 6 h
 because the proof of concept already contains a part of them.
 
-**Capacity check.** 15 h per person per week × 2 people × 6 weeks = 180 h. Planned: 150 h. Reserve: 30 h (17%).
+**Capacity check.** 15 h per person per week × 2 people × 6 weeks = 180 h. Planned: 163 h. Reserve: 17 h (9%).
+The plan includes 24 h of thesis writing and slides for the pre-defense on 23.01.2027. To make room for it, DIP-31 (5 h) and
+DIP-36 (6 h) were moved after the course, before the final diploma version in April.
 
 | Milestone | Date | Exit criterion |
 |---|---|---|
 | M-A Core on PostgreSQL | 10.01.2027 | FR-01 … FR-04, FR-08 … FR-13 pass on PostgreSQL in CI |
 | M-B MVP | 17.01.2027 | The same client request works with Stripe, PayPal and mock; refunds work |
+| **Pre-defense 1** | 23.01.2027 | Introduction, chapter 1, slides and a working prototype; draft of chapters 2 and 3 |
 | M-C Evaluation | 31.01.2027 | M1 … M8 measured and compared with the baseline |
 | M-D Course end | 07.02.2027 | Final report and demo |
 | MS4 Diploma | 04.2027 | Explanatory note, final pre-defense (tag `final-pre-defense`) |
@@ -107,13 +110,14 @@ Probabilities, hours and cash amounts are team estimates, not measurements.
 | R9 | Security | API keys are committed to Git | 10% | 4 h | 496 | Low | Avoid: .env ignored, placeholders only; add secret scanning in DIP-35; rotate a leaked key | Nurbol |
 | R10 | Evidence | User needs stay unconfirmed: no interviews were conducted | 50% | 6 h | 3,720 | High | Reduce: usability walkthrough (DIP-37) and measured baseline comparison (DIP-34) | Nurbol |
 | R11 | Technical | Merchant notifications are lost when the worker or receiver fails | 10% | 12 h | 1,488 | Medium | Reduced by the proof of concept (probability was 40%); regression test in the suite | Nurbol |
-| R12 | Schedule | The plan slips again: internal targets MS1 and MS2 were missed | 50% | 12 h | 7,440 | High | Reduce: weekly gate; at the end of week 7 drop DIP-36, DIP-31, then DIP-30 | Both |
+| R12 | Schedule | The plan slips again: internal targets MS1 and MS2 were missed | 50% | 12 h | 7,440 | High | Reduce: weekly gate; DIP-31 and DIP-36 are already moved out of the course; the next cut is the resend and filter functions of DIP-30 | Both |
 | R13 | Financial | Paid hosting or tunnel is needed for a public demo | 30% | 15 000 KZT | 4,500 | High | Avoid: demo on a laptop with docker compose; pay only if the committee asks for a public URL | Nurbol |
 | R14 | Financial | A live key is used by mistake and real money is charged | 5% | 20 000 KZT | 1,000 | Medium | Avoid: accept only test-mode keys (sk_test_…) at start-up; refund at once | Adilbek |
 | R15 | Financial | A laptop fails and must be repaired | 10% | 40 000 KZT | 4,000 | Medium | Reduce: push work daily; run on the second laptop | Both |
 
 **Total expected cost: 47,444 KZT**, of which 30.6 h of work and 9,500 KZT in cash. The plan keeps a reserve
-of 30 h (Section 10.4), which is about equal to the expected loss of time.
+of 17 h (Section 10.4). This is less than the expected loss of time, so the plan is tight. If the reserve is used up, the
+resend and filter functions of the dashboard (DIP-30) are cut first; Must requirements stay.
 
 ## 10.6 Dependencies
 

@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """FR-11, FR-12, FR-13, NFR-02, NFR-04 on PostgreSQL. Owner: Nurbol."""
 import json
 from concurrent.futures import ThreadPoolExecutor

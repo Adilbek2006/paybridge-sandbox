@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """Proof of concept for risk R11: are merchant notifications ever lost?
 
 Creates N payments, confirms each one with a provider event (every event is sent twice),

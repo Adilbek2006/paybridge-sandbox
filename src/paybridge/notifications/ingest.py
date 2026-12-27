@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """Apply a verified provider event (FR-10, FR-11, FR-12; ADR-003). Owner: Nurbol.
 
 Everything happens in ONE database transaction: remember the event id, change the

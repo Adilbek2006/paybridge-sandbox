@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """NFR-02, NFR-04: short version of the M3 experiment, run on every pull request."""
 from scripts.poc_fault_injection import run
 

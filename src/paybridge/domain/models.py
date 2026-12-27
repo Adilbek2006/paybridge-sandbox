@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """Domain models. Owner: Adilbek."""
 from datetime import datetime, timezone
 from typing import Literal

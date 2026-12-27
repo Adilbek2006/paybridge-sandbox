@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """Outbox delivery worker (FR-12, FR-13, NFR-04; ADR-003, ADR-004). Owner: Nurbol.
 
 Run: python -m paybridge.notifications.worker

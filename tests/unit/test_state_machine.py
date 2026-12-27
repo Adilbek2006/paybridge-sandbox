@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """FR-11: only allowed transitions. Owner: Adilbek."""
 import pytest
 

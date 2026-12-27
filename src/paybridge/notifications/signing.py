@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """HMAC-SHA256 webhook signatures (FR-10, FR-12). Owner: Nurbol.
 
 Header format: "t=<unix time>,v1=<hex HMAC-SHA256(secret, '<t>.<raw body>')>".

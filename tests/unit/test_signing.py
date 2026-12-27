@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """FR-10, FR-12: signatures of inbound and outbound webhooks. Owner: Nurbol."""
 import pytest
 

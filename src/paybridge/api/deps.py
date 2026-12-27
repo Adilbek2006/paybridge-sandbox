@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """API-key authentication (FR-01, FR-02). Owner: Adilbek.
 
 Prototype: keys come from the PAYBRIDGE_API_KEYS env var ("key:merchant_id,...").

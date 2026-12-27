@@ -1,3 +1,4 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
 """These tests need a real PostgreSQL: row locks and commits cannot be mocked."""
 import os
 import uuid
