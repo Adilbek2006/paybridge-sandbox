@@ -74,8 +74,8 @@ Each use case references the functional requirements it implements (Section 6).
 
 ![Domain classes](../diagrams/export/domain-class.png)
 
-**Deployment (target):** the `worker` container is added to `docker-compose.yml` in DIP-26;
-today the worker is started by the proof-of-concept script.
+**Deployment (target):** three containers in `docker-compose.yml`. The file is not tested with all three
+containers yet (DIP-21); the demonstration starts the same processes with `scripts/demo.py`.
 
 ![Deployment](../diagrams/export/deployment.png)
 
@@ -88,7 +88,7 @@ today the worker is started by the proof-of-concept script.
 | Component | Which module does what, and who owns it? | API process, worker, 5 table groups | Microservices (ADR-001) | `src/paybridge/` |
 | State | Which status changes are legal? | 7 statuses | Free status updates — a late webhook could overwrite a refund | `domain/state_machine.py` |
 | Sequence | What happens between "pay" and "merchant is notified"? | API, DB, provider, worker, merchant | Calling the merchant inside the request (ADR-003) | `notifications/ingest.py`, `worker.py` |
-| ER | What is stored, and which keys prevent duplicates? | 10 tables | Document store (ADR-002) | `notifications/schema.sql` (subset) |
+| ER | What is stored, and which keys prevent duplicates? | 10 tables | Document store (ADR-002) | `notifications/schema.sql` (7 tables; `api_keys`, `refunds`, `audit_log` are not built yet) |
 | Domain / class | How do code units depend on each other? | Payment, OutboxEvent, provider interface | Provider-specific payment classes — client code would depend on the provider | `domain/`, `providers/`, `notifications/` |
 | Deployment | Where does each process run? | 3 containers | Kubernetes or cloud — not needed for a sandbox | `docker-compose.yml` |
 

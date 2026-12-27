@@ -16,6 +16,7 @@ security:
 tags:
   - name: Payments
   - name: Refunds
+  - name: Admin
   - name: Webhook endpoints
   - name: Provider webhooks
   - name: System
@@ -200,6 +201,35 @@ paths:
       responses:
         '200': { description: Event accepted (or duplicate ignored) }
         '400': { description: Signature verification failed }
+  /v1/payments/{payment_id}/notifications:
+    get:
+      tags: [Payments]
+      operationId: listPaymentNotifications
+      summary: Delivery log of the merchant notifications of one payment (FR-13)
+      parameters:
+        - $ref: '#/components/parameters/PaymentId'
+      responses:
+        '200': { description: 'Notifications with status, number of attempts and HTTP answers' }
+        '404': { description: Payment not found }
+  /admin/merchants:
+    post:
+      tags: [Admin]
+      operationId: createMerchant
+      summary: Create a merchant (FR-01). Needs the admin token instead of an API key
+      description: The API key and the signing secret are shown only in this answer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 100 }
+                webhook_url: { type: string, format: uri }
+      responses:
+        '201': { description: 'Merchant with id, api_key and signing_secret' }
+        '401': { description: Missing or invalid admin token }
   /health:
     get:
       tags: [System]

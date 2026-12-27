@@ -19,9 +19,9 @@ with direct integration — at acceptable performance.
 | Security | OWASP API Top 10 checklist, tampered-signature tests, gitleaks in CI | NFR-03 | both |
 | Usability | Timed "first payment" walkthrough with 3–5 developers + short questionnaire | NFR-06, M6 | both |
 
-Current status (27.12.2026): 146 automated test cases pass; 100 of them are the tampered-signature
-cases of metric M4. Line coverage is 93%. The 10 integration tests need PostgreSQL and are skipped
-when `TEST_DATABASE_URL` is not set.
+Current status (27.12.2026): 161 automated test cases pass; 100 of them are the tampered-signature
+cases of metric M4. Line coverage is 96%. All API and integration tests use a real PostgreSQL. It is started by
+the tests themselves, or `TEST_DATABASE_URL` is used when it is set.
 
 ## 9.3 Outcome metrics
 
