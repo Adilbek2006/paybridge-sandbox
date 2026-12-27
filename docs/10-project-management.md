@@ -32,7 +32,7 @@ The allocation was revised compared with the initial project application ("Adilb
 frontend and reports; Nurbol — backend and microservices"). In an API-centric project the
 backend is the core, so both students now own a substantial and separately assessable part
 of the backend, and documentation is split evenly. Planned effort is balanced
-(remaining work: 83 h for Adilbek and 80 h for Nurbol).
+(remaining work: 60 h for Adilbek and 58 h for Nurbol).
 
 | Area | Responsible (R) | Reviewer |
 |---|---|---|
@@ -49,7 +49,7 @@ of the backend, and documentation is split evenly. Planned effort is balanced
 ## 10.4 Schedule and milestones
 
 **Change of plan.** The internal targets MS1 (21.11.2026) and MS2 (19.12.2026) were not met: tasks DIP-20 … DIP-30
-are still open on 27.12.2026. The schedule below replaces them. It follows the 10-week course; week 3 began on
+were still open on 27.12.2026. The schedule below replaces them. It follows the 10-week course; week 3 began on
 14.12.2026 according to Moodle.
 
 | Course week | Dates | Result |
@@ -59,27 +59,29 @@ are still open on 27.12.2026. The schedule below replaces them. It follows the 1
 | 4 | 21.12 – 27.12 | PA2: requirements, design, proof of concept, plan (tag `pa2`) |
 | 5–10 | 28.12 – 07.02 | Sprints S1–S6 |
 
+**Revision for the midterm review.** DIP-22 … DIP-26 were finished on 27.12.2026, so the remaining work is
+118 h instead of 163 h (PA2 version: tag `pa2`).
+
 | Sprint | Course week | Dates | Goal | Adilbek | Nurbol | Hours A / N |
 |---|---|---|---|---|---|---|
-| S1 | 5 | 28.12 – 03.01 | Schema, CI, provider account spikes, async mock | DIP-18 (2), DIP-20 (6); introduction (4); chapter 1 (3) | DIP-19 (2), DIP-21 (3), DIP-24 (6); chapter 1 (3) | 15 / 14 |
-| S2 | 6 | 04.01 – 10.01 | Auth, idempotency, webhook ingest and outbox on PostgreSQL | DIP-22 (8), DIP-23 (8) | DIP-25 (8), DIP-26 (6) | 16 / 14 |
-| S3 | 7 | 11.01 – 17.01 | Stripe and PayPal adapters, refunds | DIP-27 (10), DIP-29 (6) | DIP-28 (12); chapter 1 (4) | 16 / 16 |
-| S4 | 8 | 18.01 – 24.01 | Dashboard; load and fault-injection suite; **pre-defense on 23.01** | DIP-30 (12); draft of chapters 2-3 (4) | DIP-32 (10); slides (4); draft of chapters 2-3 (2) | 16 / 16 |
-| S5 | 9 | 25.01 – 31.01 | Baseline comparison, security, usability | DIP-34 (6), DIP-35 (6) | DIP-33 (8), DIP-37 (4) | 12 / 12 |
+| S1 | 5 | 28.12 – 03.01 | Provider accounts, migrations, CI | DIP-18 (2), DIP-20 (2); introduction (4); chapter 1 (3) | DIP-19 (2), DIP-21 (3); chapter 1 (3) | 11 / 8 |
+| S2 | 6 | 04.01 – 10.01 | Stripe and PayPal adapters | DIP-27 (10), DIP-29 (3) | DIP-28 (12) | 13 / 12 |
+| S3 | 7 | 11.01 – 17.01 | Dashboard; load tests | DIP-30 (12) | DIP-32 (8); chapter 1 (4) | 12 / 12 |
+| S4 | 8 | 18.01 – 24.01 | Security; **pre-defense on 23.01** | DIP-35 (6); draft of chapters 2-3 (4) | slides (4); draft of chapters 2-3 (2) | 10 / 6 |
+| S5 | 9 | 25.01 – 31.01 | Baseline comparison, usability | DIP-34 (6) | DIP-33 (8), DIP-37 (4) | 6 / 12 |
 | S6 | 10 | 01.02 – 07.02 | Final course report and demo | course report and demo (8) | course report and demo (8) | 8 / 8 |
-| **Total** | | | | | | **83 / 80** |
+| **Total** | | | | | | **60 / 58** |
 
-Numbers in brackets are remaining hours. DIP-20, DIP-21, DIP-25 and DIP-26 were reduced by 2, 3, 2 and 6 h
-because the proof of concept already contains a part of them.
+Numbers in brackets are remaining hours.
 
-**Capacity check.** 15 h per person per week × 2 people × 6 weeks = 180 h. Planned: 163 h. Reserve: 17 h (9%).
-The plan includes 24 h of thesis writing and slides for the pre-defense on 23.01.2027. To make room for it, DIP-31 (5 h) and
-DIP-36 (6 h) were moved after the course, before the final diploma version in April.
+**Capacity check.** 15 h per person per week × 2 people × 6 weeks = 180 h. Planned: 118 h. Reserve: 62 h (34%).
+The reserve is not given to new functions: the real average speed was only 11 h per week (Section 13.4). DIP-31 (5 h) and
+DIP-36 (6 h) stay after the course, before the final diploma version in April.
 
 | Milestone | Date | Exit criterion |
 |---|---|---|
-| M-A Core on PostgreSQL | 10.01.2027 | FR-01 … FR-04, FR-08 … FR-13 pass on PostgreSQL in CI |
-| M-B MVP | 17.01.2027 | The same client request works with Stripe, PayPal and mock; refunds work |
+| M-A Core on PostgreSQL | 03.01.2027 | FR-01 … FR-04, FR-08 … FR-13 pass on PostgreSQL in CI. The tests pass locally since 27.12; CI is missing |
+| M-B MVP | 10.01.2027 | The same client request works with Stripe, PayPal and mock; refunds work |
 | **Pre-defense 1** | 23.01.2027 | Introduction, chapter 1, slides and a working prototype; draft of chapters 2 and 3 |
 | M-C Evaluation | 31.01.2027 | M1 … M8 measured and compared with the baseline |
 | M-D Course end | 07.02.2027 | Final report and demo |
@@ -103,21 +105,22 @@ Probabilities, hours and cash amounts are team estimates, not measurements.
 | R2 | Technical | PayPal sandbox is restricted by region | 40% | 8 h | 3,968 | High | Reduce: spike DIP-19 in S1. Fallback: another open sandbox provider | Nurbol |
 | R3 | Technical | A provider changes its API or webhook format | 10% | 6 h | 744 | Low | Accept: pin API versions, contract tests per adapter | Both |
 | R4 | Technical | Webhooks need a public HTTPS address during development | 50% | 3 h | 1,860 | Medium | Reduce: Stripe CLI forwarding, tunnel, mock provider in tests | Nurbol |
-| R5 | People | Author cannot explain code written with AI assistance | 30% | 12 h | 4,464 | High | Reduce: PR explains the change in the author's words; weekly "explain your PR" session | Both |
+| R5 | People | Author cannot explain code written with AI assistance | 40% | 12 h | 5,952 | High | Reduce: study guide and "explain your part" session before every review; the reviewer asks questions in the PR | Both |
 | R6 | People | One member is unavailable (illness, exams) | 30% | 15 h | 5,580 | High | Reduce: weekly sync; move tasks when a due date slips by more than 3 days | Adilbek |
 | R7 | Scope | Scope grows (new providers, subscriptions) | 30% | 8 h | 2,976 | Medium | Avoid: MoSCoW; Kazakhstani PSP is Won't in this release | Adilbek |
 | R8 | Organisational | Committee cannot open the repository or the board | 10% | 2 h | 248 | Low | Reduce: check access from a private browser window before each submission | Adilbek |
 | R9 | Security | API keys are committed to Git | 10% | 4 h | 496 | Low | Avoid: .env ignored, placeholders only; add secret scanning in DIP-35; rotate a leaked key | Nurbol |
 | R10 | Evidence | User needs stay unconfirmed: no interviews were conducted | 50% | 6 h | 3,720 | High | Reduce: usability walkthrough (DIP-37) and measured baseline comparison (DIP-34) | Nurbol |
-| R11 | Technical | Merchant notifications are lost when the worker or receiver fails | 10% | 12 h | 1,488 | Medium | Reduced by the proof of concept (probability was 40%); regression test in the suite | Nurbol |
-| R12 | Schedule | The plan slips again: internal targets MS1 and MS2 were missed | 50% | 12 h | 7,440 | High | Reduce: weekly gate; DIP-31 and DIP-36 are already moved out of the course; the next cut is the resend and filter functions of DIP-30 | Both |
-| R13 | Financial | Paid hosting or tunnel is needed for a public demo | 30% | 15 000 KZT | 4,500 | High | Avoid: demo on a laptop with docker compose; pay only if the committee asks for a public URL | Nurbol |
+| R11 | Technical | Merchant notifications are lost when the worker or receiver fails | 5% | 12 h | 744 | Medium | Reduced again: the full scenario uses the outbox; checked by tests and by the demo | Nurbol |
+| R12 | Schedule | The plan slips again: internal targets MS1 and MS2 were missed | 40% | 12 h | 5,952 | High | Reduce: the core is finished one week before the plan; provider adapters moved to S2; reserve is now 62 h; weekly gate | Both |
+| R13 | Financial | Paid hosting or tunnel is needed for a public demo | 30% | 15 000 KZT | 4,500 | High | Avoid: the demo starts on a laptop with one command; pay only if the committee asks for a public URL | Nurbol |
 | R14 | Financial | A live key is used by mistake and real money is charged | 5% | 20 000 KZT | 1,000 | Medium | Avoid: accept only test-mode keys (sk_test_…) at start-up; refund at once | Adilbek |
 | R15 | Financial | A laptop fails and must be repaired | 10% | 40 000 KZT | 4,000 | Medium | Reduce: push work daily; run on the second laptop | Both |
+| R16 | Technical | The demonstration does not start on the laptop (Docker Desktop hangs since 27.12) | 10% | 4 h | 496 | Low | Happened and solved: `scripts/demo.py` starts PostgreSQL without Docker. Run `--check` before each review; screenshots as a backup | Nurbol |
+| R17 | Schedule | Estimates stay unreliable because actual hours are not logged | 50% | 5 h | 3,100 | High | Reduce: log hours in YouTrack from 28.12; compare estimates and actual time every Sunday | Both |
 
-**Total expected cost: 47,444 KZT**, of which 30.6 h of work and 9,500 KZT in cash. The plan keeps a reserve
-of 17 h (Section 10.4). This is less than the expected loss of time, so the plan is tight. If the reserve is used up, the
-resend and filter functions of the dashboard (DIP-30) are cut first; Must requirements stay.
+**Total expected cost: 50,296 KZT**, of which 32.9 h of work and 9,500 KZT in cash. The reserve of 62 h (Section 10.4)
+covers it. Changes since PA2: R5 grew (more code written with AI), R11 and R12 fell, R16 and R17 are new.
 
 ## 10.6 Dependencies
 
@@ -132,11 +135,4 @@ resend and filter functions of the dashboard (DIP-30) are cut first; Must requir
 
 ## 10.7 Status on 27.12.2026
 
-**Completed:** analysis and design documents (Sections 1–12), 8 diagrams, 4 ADRs, OpenAPI contract, API prototype,
-proof of concept of webhook processing and notification delivery on PostgreSQL, 146 passing test cases,
-Docker files.
-
-**Known limitations:** the REST API still uses in-memory storage; Stripe and PayPal are not connected; there is
-no CI pipeline yet (DIP-21); no user interviews were conducted, so A1–A4 remain assumptions.
-
-**Next steps:** sprint S1 (DIP-18, DIP-19, DIP-20, DIP-21, DIP-24).
+See [Section 13](13-progress-mtr.md): results, velocity, burndown chart, variance and contributions.

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>PayBridge demo shop</title>
+<style>
+:root{--ink:#16232f;--soft:#5b6b78;--line:#d5dde3;--paper:#f3f6f8;--blue:#0b5cad;--ok:#1a7a45;--bad:#b3261e;--wait:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--ink);color:#fff;padding:14px 28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:19px;margin-right:auto}main{max-width:1180px;margin:0 auto;padding:22px 28px}
+button,a.btn{font:inherit;font-weight:600;padding:9px 16px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.main{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+button:focus-visible,a:focus-visible{outline:3px solid #7db4ea}
+.buy{display:flex;gap:18px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.buy h1{font-size:22px;margin:0}
+#msg{min-height:26px;color:var(--soft);margin:0 0 12px}
+article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.head h2{font-size:18px;margin:0}
+.head .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.wait{color:var(--wait)}
+.cols{display:grid;grid-template-columns:1fr 1.35fr;gap:28px}@media(max-width:800px){.cols{grid-template-columns:1fr}}
+h3{font-size:14px;margin:0 0 8px;color:var(--soft);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{text-align:left;padding:5px 8px 5px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--soft);border:0}
+code{font-size:13px;color:var(--soft)}
+</style></head><body>
+<header><b>Demo shop</b><span>Shop server: <span id="online"></span></span><button id="power"></button></header>
+<main><div class="buy"><h1>Headphones, 15 000 KZT</h1><button class="main" id="buy">Buy</button></div>
+<p id="msg" role="status"></p><div id="orders"></div></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+const post=async u=>(await fetch(u,{method:"POST"})).json();
+const cls=s=>/succ|deliv|PAID/.test(s)?"ok":/fail|declin/.test(s)?"bad":"wait";
+const time=t=>new Date(t).toLocaleTimeString("en-GB");
+const tag=s=>`<span class="tag ${cls(s)}">${esc(s.replaceAll("_"," "))}</span>`;
+let last="";
+async function draw(){
+  let s;try{s=await(await fetch("/shop/state")).json()}catch{$("#msg").textContent="Demo server is not reachable";return}
+  const text=JSON.stringify(s);if(text===last)return;last=text;
+  $("#online").innerHTML=s.online?"on":"<b>OFF</b>";$("#power").textContent=s.online?"Turn shop off":"Turn shop on";
+  $("#orders").innerHTML=s.orders.map(o=>{const p=o.payment;return `<article>
+  <div class="head"><h2>Order ${esc(o.number)}</h2>${tag(o.state)}<code>${esc(p.id)}</code><div class="acts">
+  ${p.status==="requires_action"?`<a class="btn main" href="${esc(p.checkout_url)}">Pay with MockPay</a>`:""}
+  <button data-do="repeat" data-id="${esc(p.id)}">Repeat same request</button>
+  ${p.status==="succeeded"?`<button data-do="refund" data-id="${esc(p.id)}">Refund</button>`:""}</div></div>
+  <div class="cols"><section><h3>Payment status history in PayBridge</h3><table>
+  ${p.status_history.map(h=>`<tr><td>${time(h.at)}</td><td>${tag(h.to_status)}</td><td>${esc(h.source.replaceAll("_"," "))}</td></tr>`).join("")}</table></section>
+  <section><h3>Notifications from PayBridge to the shop (received: ${o.received})</h3>
+  ${o.notifications.length?`<table><tr><th>Event</th><th>Status</th><th>Attempts (HTTP answer)</th></tr>
+  ${o.notifications.map(n=>`<tr><td>${esc(n.type)}</td><td>${tag(n.status)}</td><td>${n.log.map(a=>esc(a.http_status??"no answer")).join(", ")||"waiting"}</td></tr>`).join("")}</table>`:"Nothing yet: the payment has not changed."}</section></div></article>`}).join("");
+}
+$("#buy").onclick=async()=>{const p=await post("/shop/orders");$("#msg").textContent=p.id?"PayBridge created the payment. Now pay for it with MockPay.":p.detail;draw()};
+$("#power").onclick=async()=>{const s=await post("/shop/power");$("#msg").textContent=s.online?"The shop is on again. The worker will deliver the waiting notifications.":"The shop is off. It answers 503, so PayBridge will retry.";draw()};
+$("#orders").onclick=async e=>{const b=e.target.closest("button");if(!b)return;$("#msg").textContent=(await post(`/shop/orders/${b.dataset.id}/${b.dataset.do}`)).message;draw()};
+draw();setInterval(draw,700);
+</script></body></html>

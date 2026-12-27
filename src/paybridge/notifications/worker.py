@@ -42,7 +42,7 @@ def http_send(url: str, body: bytes, signature: str) -> tuple[int | None, str | 
         return None, type(exc).__name__
 
 
-def deliver_next(conn: psycopg.Connection, secret: str, send: Sender = http_send,
+def deliver_next(conn: psycopg.Connection, send: Sender = http_send,
                  backoff_scale: float = 1.0) -> bool:
     """Deliver one due event. Returns False when nothing is due.
 
@@ -51,13 +51,13 @@ def deliver_next(conn: psycopg.Connection, secret: str, send: Sender = http_send
     """
     with conn.transaction():
         row = conn.execute(
-            "SELECT o.id, o.payload, o.attempts, p.webhook_url "
-            "FROM outbox_events o JOIN payments p ON p.id = o.payment_id "
-            "WHERE o.status = 'pending' AND o.next_attempt_at <= now() "
+            "SELECT o.id, o.payload, o.attempts, m.webhook_url, m.webhook_secret "
+            "FROM outbox_events o JOIN payments p ON p.id = o.payment_id JOIN merchants m ON m.id = p.merchant_id "
+            "WHERE o.status = 'pending' AND o.next_attempt_at <= now() AND m.webhook_url IS NOT NULL "
             "ORDER BY o.next_attempt_at LIMIT 1 FOR UPDATE OF o SKIP LOCKED").fetchone()
         if row is None:
             return False
-        event_id, payload, attempts, url = row
+        event_id, payload, attempts, url, secret = row
 
         body = payload.encode()
         started = time.monotonic()
@@ -84,11 +84,10 @@ def deliver_next(conn: psycopg.Connection, secret: str, send: Sender = http_send
 
 def main() -> None:
     dsn = os.environ["DATABASE_URL"]
-    secret = os.environ["PAYBRIDGE_WEBHOOK_SECRET"]
     scale = float(os.getenv("PAYBRIDGE_BACKOFF_SCALE", "1"))  # < 1 only in tests and demos
     with psycopg.connect(dsn, autocommit=True) as conn:
         while True:
-            if not deliver_next(conn, secret, backoff_scale=scale):
+            if not deliver_next(conn, backoff_scale=scale):
                 time.sleep(0.05 if scale < 1 else 1)
 
 

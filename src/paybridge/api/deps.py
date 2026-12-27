@@ -1,30 +1,30 @@
-# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
-"""API-key authentication (FR-01, FR-02). Owner: Adilbek.
-
-Prototype: keys come from the PAYBRIDGE_API_KEYS env var ("key:merchant_id,...").
-The production version stores SHA-256 hashes in the api_keys table.
-"""
-import hashlib
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
+"""Authentication (FR-01, FR-02). Owner: Adilbek."""
 import hmac
 import os
 
-from fastapi import Header, HTTPException
+import psycopg
+from fastapi import Depends, Header, HTTPException
+
+from ..db import get_conn
+from ..services.merchants import find_by_key
 
 
-def _load_keys() -> dict[str, str]:
-    raw = os.getenv("PAYBRIDGE_API_KEYS", "pb_test_demo_key_123:merch_demo")
-    pairs = (item.split(":", 1) for item in raw.split(",") if ":" in item)
-    return {hashlib.sha256(k.encode()).hexdigest(): m for k, m in pairs}
-
-
-_KEY_HASHES = _load_keys()
-
-
-def current_merchant(authorization: str | None = Header(default=None)) -> str:
+def _bearer(authorization: str | None) -> str:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid API key")
-    digest = hashlib.sha256(authorization[7:].encode()).hexdigest()
-    for stored, merchant in _KEY_HASHES.items():
-        if hmac.compare_digest(stored, digest):
-            return merchant
-    raise HTTPException(status_code=401, detail="Missing or invalid API key")
+    return authorization[7:]
+
+
+def current_merchant(authorization: str | None = Header(default=None),
+                     conn: psycopg.Connection = Depends(get_conn)) -> str:
+    merchant = find_by_key(conn, _bearer(authorization))
+    if merchant is None:
+        raise HTTPException(status_code=401, detail="Missing or invalid API key")
+    return merchant
+
+
+def require_admin(authorization: str | None = Header(default=None)) -> None:
+    expected = os.getenv("PAYBRIDGE_ADMIN_TOKEN", "")
+    if not expected or not hmac.compare_digest(_bearer(authorization).encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Missing or invalid admin token")

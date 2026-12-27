@@ -8,7 +8,7 @@ format**, and (4) a **low-fidelity mockup** of the admin dashboard.
 | Prototype material | Location |
 |---|---|
 | OpenAPI 3.1 specification (validated with `openapi-spec-validator`) | `api/openapi.yaml` |
-| Runnable prototype (FastAPI, in-memory storage, mock provider) | `src/paybridge/` — run with `uvicorn paybridge.main:app --app-dir src` |
+| Runnable prototype (FastAPI, PostgreSQL, worker, mock provider, demo shop) | `python scripts/demo.py`, see Section 13.2 |
 | Interactive documentation of the prototype | `http://localhost:8000/docs` |
 | Dashboard mockup | `docs/prototype/dashboard-mockup.html` / `.png` |
 
@@ -135,16 +135,11 @@ selected payment with the source of every change, and the delivery history with 
 | `signing.py` | Create and verify HMAC-SHA256 signatures, reject requests older than 5 minutes |
 | `ingest.py` | One transaction: event ID, payment status, history row, outbox row |
 | `worker.py` | Deliver due events, retry with back-off, mark as failed after 8 attempts |
-| `schema.sql` | Five tables of the data model |
+| `schema.sql` | Seven tables of the data model |
 
 Run it: `docker compose run --rm poc`. Results are in Section 9.7.
 
 ## 8.9 Prototype limitations at this stage
 
-- The REST API still stores payments in memory; the proof of concept uses PostgreSQL. They are joined
-  in DIP-20, DIP-25 and DIP-26.
-- There is no HTTP endpoint `/webhooks/{provider}` yet; the proof of concept calls `ingest.py` directly.
-- Stripe signatures are verified by our function against the documented format; a real event from
-  Stripe has not been received yet. PayPal verification is not implemented.
-- Only the mock provider is connected.
-- The worker does not yet reject private IP addresses (SSRF, DIP-35).
+Since the midterm review the REST API, the webhook endpoint and the worker use one PostgreSQL database.
+The current limitations are listed in Section 13.8.

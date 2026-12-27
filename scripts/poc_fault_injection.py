@@ -22,14 +22,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import psycopg  # noqa: E402
-
 from paybridge.domain.state_machine import PaymentStatus  # noqa: E402
+from paybridge.db import connect, create_schema  # noqa: E402
 from paybridge.notifications import signing  # noqa: E402
 from paybridge.notifications.ingest import apply_provider_event  # noqa: E402
+from paybridge.services.merchants import create_merchant  # noqa: E402
 
-SECRET = "whsec_local_poc_only"
-SCHEMA = Path(__file__).resolve().parents[1] / "src/paybridge/notifications/schema.sql"
 KILL_AT = (0.25, 0.60)  # share of accepted notifications at which the worker is killed
 
 received: Counter = Counter()
@@ -42,7 +40,7 @@ class Receiver(BaseHTTPRequestHandler):
     def do_POST(self):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         try:
-            signing.verify(SECRET, body, self.headers["PayBridge-Signature"])
+            signing.verify(self.server.secret, body, self.headers["PayBridge-Signature"])
         except signing.InvalidSignature:
             with lock:
                 stats["bad_signature"] += 1
@@ -71,8 +69,7 @@ class Receiver(BaseHTTPRequestHandler):
 
 
 def start_worker(dsn: str) -> subprocess.Popen:
-    env = os.environ | {"DATABASE_URL": dsn, "PAYBRIDGE_WEBHOOK_SECRET": SECRET,
-                        "PAYBRIDGE_BACKOFF_SCALE": "0.001",
+    env = os.environ | {"DATABASE_URL": dsn, "PAYBRIDGE_BACKOFF_SCALE": "0.001",
                         "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
     return subprocess.Popen([sys.executable, "-m", "paybridge.notifications.worker"], env=env)
 
@@ -86,15 +83,18 @@ def run(dsn: str, events: int, timeout: float = 300) -> dict:
     url = f"http://127.0.0.1:{server.server_port}/webhook"
     worker = None
     try:
-        with psycopg.connect(dsn, autocommit=True) as conn:
-            conn.execute(SCHEMA.read_text(encoding="utf-8"))
+        with connect(dsn) as conn:
+            create_schema(conn)
             if conn.execute("SELECT count(*) FROM payments").fetchone()[0]:
                 sys.exit("The database already contains payments. Use an empty test database.")
+            shop = create_merchant(conn, "PoC shop", url)
+            server.secret = shop["signing_secret"]
             started = time.monotonic()
             outcomes: Counter = Counter()
             for i in range(events):
                 pid = f"pay_poc_{i:06d}"
-                conn.execute("INSERT INTO payments VALUES (%s, 'processing', 1000, 'KZT', %s)", (pid, url))
+                conn.execute("INSERT INTO payments (id, merchant_id, status, amount, currency, provider) "
+                             "VALUES (%s, %s, 'processing', 1000, 'KZT', 'mock')", (pid, shop["id"]))
                 for _ in range(2):  # providers may send the same event twice
                     outcomes[apply_provider_event(conn, "mock", f"prov_{i}", pid, PaymentStatus.SUCCEEDED)] += 1
 

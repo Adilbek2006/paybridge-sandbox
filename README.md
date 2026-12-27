@@ -5,6 +5,7 @@ Diploma project — REST API service for payment system integration (sandbox env
 ## About
 
 PayBridge provides a unified REST API to work with multiple payment providers (Stripe, PayPal).
+Today the mock provider works; Stripe and PayPal are the next step.
 The goal is to simplify payment integration for developers by handling idempotency,
 webhook delivery and provider differences in one place.
 
@@ -23,9 +24,9 @@ Supervisor: Kamila Islyamovna Tanyrbergenova, Senior Lecturer
 
 - Python 3.12 + FastAPI
 - PostgreSQL 16
-- SQLAlchemy + Alembic
-- Docker Compose
-- GitHub Actions (CI)
+- psycopg 3 with plain SQL; Alembic migrations are planned
+- Docker Compose (optional)
+- GitHub Actions (CI) is planned
 
 ## Documentation
 
@@ -38,26 +39,31 @@ architecture, verification plan, project plan and risks, standards check. AI use
 Tasks tracked in YouTrack (project DIP).
 Git workflow rules: see project/git-workflow.md
 
-## Quick start
+## Quick start: the demonstration
+
+Python 3.12 or newer. Docker is not needed.
 
 ```bash
-cp .env.example .env
-# fill in your credentials in .env
-pip install -e .
-uvicorn paybridge.main:app --reload
+python -m venv .venv
+.venv\Scripts\activate           # Linux, macOS: source .venv/bin/activate
+pip install -e ".[demo]"
+python scripts/demo.py            # demo shop: http://127.0.0.1:9000, API docs: http://127.0.0.1:8000/docs
+python scripts/demo.py --check    # the same scenario without a browser
 ```
 
-API docs available at http://localhost:8000/docs
+On Windows you can double-click `demo.bat`. The scenario is described in [docs/13-progress-mtr.md](docs/13-progress-mtr.md).
 
-## Tests and proof of concept
+## Tests
 
 ```bash
-docker compose run --rm poc     # 1000 notifications, 30% failures, worker killed twice
-docker compose down             # remove the test database before the next run
-
-docker compose up -d db
 pip install -e ".[dev]"
-export TEST_DATABASE_URL=postgresql://paybridge:paybridge@localhost:5432/paybridge
-# PowerShell: $env:TEST_DATABASE_URL="postgresql://paybridge:paybridge@localhost:5432/paybridge"
-pytest
+pytest                            # starts its own PostgreSQL
+```
+
+## With Docker
+
+```bash
+docker compose run --rm poc       # 1000 notifications, 30% failures, worker killed twice
+docker compose down               # remove the test database before the next run
+docker compose up api worker      # API and worker
 ```

@@ -16,8 +16,20 @@ services:
   api:
     build: .
     ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://paybridge:paybridge@db:5432/paybridge
+      MOCK_WEBHOOK_SECRET: whsec_local_mock_only
+      PAYBRIDGE_ADMIN_TOKEN: local_admin_only
     depends_on:
       db: { condition: service_healthy }
+
+  worker:
+    build: .
+    command: ["python", "-m", "paybridge.notifications.worker"]
+    environment:
+      DATABASE_URL: postgresql://paybridge:paybridge@db:5432/paybridge
+    depends_on:
+      api: { condition: service_started }
 
   # Fault-injection proof of concept: docker compose run --rm poc
   poc:
