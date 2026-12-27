@@ -36,3 +36,8 @@
 - **[G16]** Spring Boot reference documentation. https://docs.spring.io/spring-boot/
 - **[G17]** NestJS documentation. https://docs.nestjs.com/
 - **[G18]** PostgreSQL documentation, "INSERT … ON CONFLICT." https://www.postgresql.org/docs/current/sql-insert.html
+- **[G19]** The Tech, "Сколько зарабатывают программисты в Казахстане в 2026 году," 10 Oct. 2026 (hh.kz data). https://the-tech.kz/skolko-zarabatyvayut-programmisty-v-kazahstane-v-2026-godu/ (accessed Dec. 27, 2026)
+- **[G20]** *Systems and software engineering — Life cycle processes — Requirements engineering*, ISO/IEC/IEEE 29148:2018. https://www.iso.org/standard/72089.html
+- **[G21]** *Software, systems and enterprise — Architecture description*, ISO/IEC/IEEE 42010:2022. https://www.iso.org/standard/74393.html
+- **[G22]** Republic of Kazakhstan, Law No. 11-VI "On Payments and Payment Systems," 26 July 2016. https://adilet.zan.kz/rus/docs/Z1600000011 (accessed Dec. 27, 2026)
+- **[G23]** Republic of Kazakhstan, Law No. 94-V "On Personal Data and their Protection," 21 May 2013. https://adilet.zan.kz/rus/docs/Z1300000094 (accessed Dec. 27, 2026)

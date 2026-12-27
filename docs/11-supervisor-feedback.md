@@ -30,3 +30,5 @@ table.
 4. Are the evaluation metrics and the direct-integration baseline (Section 9) convincing?
 5. Should a Kazakhstani payment provider be added as a stretch goal?
 6. Progress of the user interviews (Section 2.3).
+7. Confirmation of the national legal requirements (Section 12.3).
+8. The new schedule: internal targets MS1 and MS2 were missed (Section 10.4).

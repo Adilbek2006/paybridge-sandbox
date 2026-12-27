@@ -1,0 +1,38 @@
+ID,Summary,Assignee,Priority,MoSCoW,Estimate h,State on 27.12.2026,Remaining h,Sprint,Requirements,Depends on
+DIP-1,"Create repository, structure, README",Adilbek,Critical,-,3,Done,0,Oct,-,-
+DIP-2,Set up YouTrack project and backlog,Nurbol,Major,-,2,Done,0,Oct,-,-
+DIP-3,Project proposal and scope,Adilbek,Critical,-,5,Done,0,Oct,-,-
+DIP-4,Interview guide and user interviews,Nurbol,Critical,-,8,In Progress,0,not scheduled,-,-
+DIP-5,Literature review and analysis table,Adilbek,Critical,-,10,Done,0,Oct,-,-
+DIP-6,Existing systems comparison,Nurbol,Major,-,6,Done,0,Oct,-,-
+DIP-7,"Technology comparison, ADR-002/003",Nurbol,Major,-,5,Done,0,Oct,-,-
+DIP-8,Requirements specification,Adilbek,Critical,-,6,Done,0,Oct,-,-
+DIP-9,Architecture description and diagrams,Adilbek,Critical,-,6,Done,0,Oct,-,-
+DIP-10,"OpenAPI contract, API examples, mockup",Nurbol,Critical,-,6,Done,0,Oct,-,-
+DIP-11,"Prototype: state machine, idempotency, payments API",Adilbek,Major,M,6,Done,0,Oct,FR-03 FR-04 FR-06 FR-08 FR-14,-
+DIP-12,Prototype: mock provider scenarios,Nurbol,Major,M,4,Done,0,Oct,FR-09,-
+DIP-13,Verification and evaluation plan,Nurbol,Critical,-,4,Done,0,Oct,-,-
+DIP-14,"Project management, milestones, risks",Adilbek,Major,-,3,Done,0,Oct,-,-
+DIP-15,Supervisor review and feedback log,Adilbek,Critical,-,2,In Progress,0,continuous,-,-
+DIP-16,Consolidated report and tag prob-period-1,Adilbek,Critical,-,3,Open,0,tag exists; close on board,-,-
+DIP-17,YouTrack board screenshots,Nurbol,Major,-,1,Open,0,close or cancel on board,-,-
+DIP-18,Spike: Stripe test account from Kazakhstan (R1),Adilbek,Major,M,2,Open,2,S1,FR-07,-
+DIP-19,Spike: PayPal sandbox accounts (R2),Nurbol,Major,M,2,Open,2,S1,FR-07,-
+DIP-20,PostgreSQL schema and Alembic migrations,Adilbek,Critical,M,8,Open,6,S1,FR-03 FR-04 FR-15,-
+DIP-21,Docker Compose and CI,Nurbol,Critical,M,6,Open,3,S1,FR-18 NFR-07,-
+DIP-22,Merchant and API key management,Adilbek,Critical,M,8,Open,8,S2,FR-01 FR-02,DIP-20
+DIP-23,Idempotency on PostgreSQL,Adilbek,Critical,M,8,Open,8,S2,FR-08 NFR-02,DIP-20
+DIP-24,Mock provider: asynchronous webhooks,Nurbol,Critical,M,6,Open,6,S1,FR-09,-
+DIP-25,"Webhook ingest: signatures, de-duplication",Nurbol,Critical,M,10,Open,8,S2,FR-10 FR-11,DIP-20
+DIP-26,Outbox and delivery worker,Nurbol,Critical,M,12,Open,6,S2,FR-12 FR-13 NFR-04,DIP-20
+DIP-27,Stripe adapter,Adilbek,Critical,M,10,Open,10,S3,FR-07 FR-10,DIP-18 DIP-25
+DIP-28,PayPal adapter,Nurbol,Critical,M,12,Open,12,S3,FR-07 FR-10,DIP-19 DIP-25
+DIP-29,Refunds on PostgreSQL with provider calls,Adilbek,Critical,M,6,Open,6,S3,FR-14,DIP-20 DIP-27
+DIP-30,Admin dashboard,Adilbek,Major,S,12,Open,12,S4,FR-16,DIP-26
+DIP-31,Reports and CSV export,Adilbek,Normal,S,5,Open,5,S6,FR-17,DIP-30
+DIP-32,Fault-injection and load test suite,Nurbol,Major,M,10,Open,10,S4,NFR-01 NFR-02,DIP-26
+DIP-33,Baseline client (direct integration),Nurbol,Major,M,8,Open,8,S5,M5,DIP-28
+DIP-34,PayBridge client and M5 measurement,Adilbek,Major,M,6,Open,6,S5,M5,DIP-27 DIP-28
+DIP-35,Security checklist and SSRF protection,Adilbek,Major,M,6,Open,6,S5,NFR-03,DIP-26
+DIP-36,Reconciliation job,Nurbol,Minor,C,6,Open,6,S6,FR-19,DIP-25
+DIP-37,Usability walkthrough with 3-5 developers,Nurbol,Normal,S,4,Open,4,S5,NFR-06,DIP-21

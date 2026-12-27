@@ -1,0 +1,16 @@
+ID,Category,Risk,Probability,Impact h,Cash impact KZT,Expected h,Expected KZT,Level,Response,Owner
+R1,Technical,Stripe test account cannot be opened from Kazakhstan or is limited,0.4,10,0,4.0,4960,High,Reduce: spike DIP-18 in S1. Fallback: stripe-mock and Stripe CLI fixtures behind the same interface,Adilbek
+R2,Technical,PayPal sandbox is restricted by region,0.4,8,0,3.2,3968,High,Reduce: spike DIP-19 in S1. Fallback: another open sandbox provider,Nurbol
+R3,Technical,A provider changes its API or webhook format,0.1,6,0,0.6,744,Low,"Accept: pin API versions, contract tests per adapter",Both
+R4,Technical,Webhooks need a public HTTPS address during development,0.5,3,0,1.5,1860,Medium,"Reduce: Stripe CLI forwarding, tunnel, mock provider in tests",Nurbol
+R5,People,Author cannot explain code written with AI assistance,0.3,12,0,3.6,4464,High,"Reduce: PR explains the change in the author's words; weekly ""explain your PR"" session",Both
+R6,People,"One member is unavailable (illness, exams)",0.3,15,0,4.5,5580,High,Reduce: weekly sync; move tasks when a due date slips by more than 3 days,Adilbek
+R7,Scope,"Scope grows (new providers, subscriptions)",0.3,8,0,2.4,2976,Medium,Avoid: MoSCoW; Kazakhstani PSP is Won't in this release,Adilbek
+R8,Organisational,Committee cannot open the repository or the board,0.1,2,0,0.2,248,Low,Reduce: check access from a private browser window before each submission,Adilbek
+R9,Security,API keys are committed to Git,0.1,4,0,0.4,496,Low,"Avoid: .env ignored, placeholders only; add secret scanning in DIP-35; rotate a leaked key",Nurbol
+R10,Evidence,User needs stay unconfirmed: no interviews were conducted,0.5,6,0,3.0,3720,High,Reduce: usability walkthrough (DIP-37) and measured baseline comparison (DIP-34),Nurbol
+R11,Technical,Merchant notifications are lost when the worker or receiver fails,0.1,12,0,1.2,1488,Medium,Reduced by the proof of concept (probability was 40%); regression test in the suite,Nurbol
+R12,Schedule,The plan slips again: internal targets MS1 and MS2 were missed,0.5,12,0,6.0,7440,High,"Reduce: weekly gate; at the end of week 7 drop DIP-36, DIP-31, then DIP-30",Both
+R13,Financial,Paid hosting or tunnel is needed for a public demo,0.3,0,15000,0.0,4500,High,Avoid: demo on a laptop with docker compose; pay only if the committee asks for a public URL,Nurbol
+R14,Financial,A live key is used by mistake and real money is charged,0.05,0,20000,0.0,1000,Medium,Avoid: accept only test-mode keys (sk_test_…) at start-up; refund at once,Adilbek
+R15,Financial,A laptop fails and must be repaired,0.1,0,40000,0.0,4000,Medium,Reduce: push work daily; run on the second laptop,Both

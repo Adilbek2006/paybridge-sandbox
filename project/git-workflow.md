@@ -1,4 +1,4 @@
-﻿# Git Workflow
+# Git Workflow
 
 ## Branch naming
 
@@ -21,4 +21,4 @@ Example: DIP-8: Add functional and non-functional requirements
 
 - Each person commits only from their own GitHub account
 - Never commit .env or API keys — use .env.example with placeholders
-- Tags for submissions: prob-period-1, pre-defense-1, pre-defense-2, final-pre-defense
+- Tags for submissions: prob-period-1, pa1, pa2, pre-defense-1, pre-defense-2, final-pre-defense

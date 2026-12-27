@@ -278,6 +278,7 @@ components:
         metadata:
           type: object
           maxProperties: 20
+          description: Your own references, e.g. an order ID. Do not send personal data.
           additionalProperties: { type: string, maxLength: 500 }
         mock_scenario:
           type: string

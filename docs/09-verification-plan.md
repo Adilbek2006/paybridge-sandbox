@@ -2,7 +2,7 @@
 
 ## 9.1 What must be demonstrated
 
-The project aim (Section 1.4) is achieved if PayBridge (a) lets a client use three providers
+The project aim (Section 1.5) is achieved if PayBridge (a) lets a client use three providers
 through one API, (b) never creates duplicate payments on retries, (c) never loses a status
 notification, (d) rejects forged webhooks, and (e) reduces client integration effort compared
 with direct integration — at acceptable performance.
@@ -19,8 +19,9 @@ with direct integration — at acceptable performance.
 | Security | OWASP API Top 10 checklist, tampered-signature tests, gitleaks in CI | NFR-03 | both |
 | Usability | Timed "first payment" walkthrough with 3–5 developers + short questionnaire | NFR-06, M6 | both |
 
-Current status (prob-period-1): 24 automated tests pass on the prototype
-(unit + acceptance for FR-02, FR-03, FR-04, FR-06, FR-08, FR-09, FR-14); line coverage 96%.
+Current status (27.12.2026): 146 automated test cases pass; 100 of them are the tampered-signature
+cases of metric M4. Line coverage is 93%. The 10 integration tests need PostgreSQL and are skipped
+when `TEST_DATABASE_URL` is not set.
 
 ## 9.3 Outcome metrics
 
@@ -62,3 +63,24 @@ creates duplicates under concurrent retries).
 
 Results will be presented in a table "metric — target — achieved — evidence link (CI run,
 Locust report, test file)" at pre-defense 2 (partial) and at the final pre-defense (full).
+
+## 9.7 Preliminary result of the proof of concept (27.12.2026)
+
+`python scripts/poc_fault_injection.py --events 1000`, random seed 2026, PostgreSQL 16 and Python 3.13
+in a 2-core Linux container, back-off shortened 1 000 times.
+
+| Measure | Result |
+|---|---|
+| Provider events sent / applied / ignored as duplicates | 2 000 / 1 000 / 1 000 |
+| Notifications queued / delivered | 1 000 / 1 000 |
+| Worker kills | 2 |
+| HTTP requests with a valid signature / injected failures (503) | 1 390 / 389 |
+| **Lost notifications (M3 target: 0)** | **0** |
+| Notifications delivered twice | 1 |
+
+The repeated delivery is expected: the worker was killed after the receiver had accepted the request
+and before the result was committed (at-least-once delivery, ADR-004). The number of repeated
+deliveries depends on the moment of the kill and can differ between runs.
+
+This is **not** the final M3 measurement. The final one is made in DIP-32 with the complete system, on the
+reference machine, and is repeated 3 times.

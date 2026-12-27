@@ -12,3 +12,11 @@
 - **Consequences:** + local ACID transactions, simpler testing and deployment; + module
   boundaries allow extracting the notification worker or adapters into services later;
   – the API and worker scale together with the database.
+- **Alternatives:**
+
+| Option | Advantage | Why not chosen |
+|---|---|---|
+| Microservices (payments, webhooks, notifications) | Independent scaling and deployment | A status change and its notification would be in different databases, so NFR-02 needs a distributed transaction or saga [S7]; too much operation work for two people |
+| One process without a worker | Simplest deployment | Slow merchant endpoints would block API requests (NFR-01); a restart would interrupt retries (NFR-04) |
+
+- **Requirements that decided:** NFR-02, NFR-04, NFR-05.

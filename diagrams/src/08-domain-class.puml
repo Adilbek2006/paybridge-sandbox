@@ -1,0 +1,87 @@
+@startuml domain-class
+title PayBridge — Domain / Class Diagram
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+enum PaymentStatus {
+  requires_action
+  processing
+  succeeded
+  failed
+  canceled
+  partially_refunded
+  refunded
+}
+class Payment {
+  id : str
+  merchant_id : str
+  amount : int
+  currency : str
+  amount_refunded : int
+  provider : Provider
+  metadata : dict
+}
+class StatusChange {
+  from_status : PaymentStatus?
+  to_status : PaymentStatus
+  source : str
+  at : datetime
+}
+class PaymentService {
+  create(merchant_id, request) : Payment
+  get(merchant_id, payment_id) : Payment
+  cancel(merchant_id, payment_id) : Payment
+  refund(merchant_id, payment_id, amount) : Payment
+}
+class IdempotencyStore {
+  reserve(merchant_id, endpoint, key, hash)
+  complete(entry, status_code, body)
+}
+interface PaymentProvider {
+  create_payment(payment_id, request)
+  refund(provider_payment_id, amount)
+}
+class MockProvider
+class StripeAdapter <<planned, DIP-27>>
+class PayPalAdapter <<planned, DIP-28>>
+class "ingest" as Ingest <<module>> {
+  apply_provider_event(conn, provider, event_id, payment_id, target)
+}
+class "worker" as Worker <<module>> {
+  deliver_next(conn, secret, send) : bool
+}
+class "signing" as Signing <<module>> {
+  sign(secret, body) : str
+  verify(secret, body, header)
+}
+class OutboxEvent {
+  id : str
+  type : str
+  payload : str
+  status : pending | delivered | failed
+  attempts : int
+  next_attempt_at : datetime
+}
+class DeliveryAttempt {
+  http_status : int?
+  latency_ms : int
+  error : str?
+}
+
+Payment "1" *-- "1..*" StatusChange : status_history
+Payment --> PaymentStatus
+Payment "1" -- "0..*" OutboxEvent
+OutboxEvent "1" *-- "0..*" DeliveryAttempt
+PaymentService --> Payment
+PaymentService --> PaymentProvider
+PaymentProvider <|.. MockProvider
+PaymentProvider <|.. StripeAdapter
+PaymentProvider <|.. PayPalAdapter
+Ingest --> Payment : changes status
+Ingest --> OutboxEvent : creates in the\nsame transaction
+Worker --> OutboxEvent : delivers
+Worker --> Signing
+IdempotencyStore -[hidden]- PaymentService
+@enduml

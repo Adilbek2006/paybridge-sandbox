@@ -70,6 +70,28 @@ Each use case references the functional requirements it implements (Section 6).
 
 ![ER model](../diagrams/export/er-model.png)
 
+**Domain / class diagram:**
+
+![Domain classes](../diagrams/export/domain-class.png)
+
+**Deployment (target):** the `worker` container is added to `docker-compose.yml` in DIP-26;
+today the worker is started by the proof-of-concept script.
+
+![Deployment](../diagrams/export/deployment.png)
+
+### Purpose, alternatives and implementation of each diagram
+
+| Diagram | Question it answers | Main elements | Alternative considered | Implementation |
+|---|---|---|---|---|
+| System context | Who and what is outside the system? | 3 actors, 2 providers, merchant endpoint | Payer as a PayBridge user — rejected: card data would enter our scope | `api/openapi.yaml` |
+| Use case | What can each actor do? | 12 use cases linked to FR IDs | User stories only — do not show shared steps (UC2, UC7) | Section 6 |
+| Component | Which module does what, and who owns it? | API process, worker, 5 table groups | Microservices (ADR-001) | `src/paybridge/` |
+| State | Which status changes are legal? | 7 statuses | Free status updates — a late webhook could overwrite a refund | `domain/state_machine.py` |
+| Sequence | What happens between "pay" and "merchant is notified"? | API, DB, provider, worker, merchant | Calling the merchant inside the request (ADR-003) | `notifications/ingest.py`, `worker.py` |
+| ER | What is stored, and which keys prevent duplicates? | 10 tables | Document store (ADR-002) | `notifications/schema.sql` (subset) |
+| Domain / class | How do code units depend on each other? | Payment, OutboxEvent, provider interface | Provider-specific payment classes — client code would depend on the provider | `domain/`, `providers/`, `notifications/` |
+| Deployment | Where does each process run? | 3 containers | Kubernetes or cloud — not needed for a sandbox | `docker-compose.yml` |
+
 ## 7.6 Consistency check (requirements ↔ components ↔ data ↔ scenarios)
 
 | Requirement | Use case | Component | Tables | Scenario / diagram |
@@ -81,6 +103,8 @@ Each use case references the functional requirements it implements (Section 6).
 | FR-10, FR-11 | UC7 | Webhook ingest, Payments | provider_events, status_history | Sequence steps 9–12, state machine |
 | FR-12, FR-13 | UC8 | Outbox dispatcher | outbox_events, delivery_attempts | Sequence steps 13–16 |
 | FR-14 | UC5 | Refunds | refunds, payments | State machine |
+| FR-05 | UC3 | Payments | payments | — |
+| FR-06 | UC4 | Payments | payments, status_history | State machine |
 | FR-15 | — | Payments | status_history, audit_log | — |
 | FR-16, FR-17 | UC11, UC12 | Admin dashboard | all (read) | — |
 
@@ -91,3 +115,4 @@ Each use case references the functional requirements it implements (Section 6).
 | [ADR-001](adr/ADR-001-modular-monolith.md) | Modular monolith + worker instead of microservices |
 | [ADR-002](adr/ADR-002-fastapi-postgresql.md) | Python/FastAPI and PostgreSQL |
 | [ADR-003](adr/ADR-003-transactional-outbox.md) | Transactional outbox for outbound webhooks |
+| [ADR-004](adr/ADR-004-row-lock-delivery.md) | Worker holds a row lock during delivery |

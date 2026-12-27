@@ -14,4 +14,5 @@
 | 9. Verification plan | 09-verification-plan.md | Nurbol |
 | 10. Project management | 10-project-management.md | Adilbek |
 | 11. Supervisor feedback | 11-supervisor-feedback.md | Adilbek |
+| 12. Standards and legal check | 12-standards-check.md | Nurbol |
 | AI use log / statement | ai-log.md, ai-use-statement.md | Adilbek, Nurbol |

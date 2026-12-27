@@ -32,7 +32,7 @@ reviews.
 | FR-10 | PayBridge receives Stripe and PayPal webhooks and verifies their signatures before processing. | M | Valid signed event → `200` and status update; tampered body or wrong signature → `400`, no state change, event logged as rejected. | Nurbol |
 | FR-11 | Provider statuses are mapped to the unified state machine; illegal transitions are rejected and logged; duplicate provider events (same event ID) are ignored. | M | Mapping table unit-tested for every provider status; replaying the same event twice changes state once. | Nurbol (mapping), Adilbek (state machine) |
 | FR-12 | A merchant registers a webhook URL; every payment status change produces an event that is delivered with an HMAC-SHA256 signature header `PayBridge-Signature: t=<ts>,v1=<sig>`. | M | The receiver in the test suite verifies the signature with the shared secret; event body follows the documented schema. | Nurbol |
-| FR-13 | Failed deliveries are retried with exponential back-off (up to 8 attempts within 24 h); after that the delivery is marked `failed` and can be resent manually. | M | Fault-injection test with a receiver that fails 3 times → delivered on the 4th attempt; every attempt recorded with HTTP status and latency. | Nurbol |
+| FR-13 | Failed deliveries are retried with exponential back-off (8 attempts within 24 h); after that the delivery is marked `failed` and can be resent manually. | M | Fault-injection test with a receiver that fails 3 times → delivered on the 4th attempt; every attempt recorded with HTTP status and latency. | Nurbol |
 | FR-14 | The client can make full and partial refunds (`POST /v1/payments/{id}/refunds`); the total refunded cannot exceed the payment amount. | M | Partial refund → `partially_refunded`; full → `refunded`; over-refund → `422`. Verified with mock and Stripe. | Adilbek (API, rules), Nurbol (PayPal refund call) |
 | FR-15 | Every state change is written to an audit log (time, actor, old/new status, source). | S | Each transition in a test scenario has exactly one audit record. | Adilbek |
 | FR-16 | The administrator can view payments, a payment timeline and webhook deliveries in a web dashboard and resend a failed delivery. | S | Manual check script `docs/manual-checks.md` passes; resend creates a new delivery attempt. | Adilbek |
@@ -45,7 +45,7 @@ reviews.
 
 | ID | Category | Requirement | Pri. | Acceptance criterion / measurement |
 |---|---|---|---|---|
-| NFR-01 | Performance | p95 latency of `POST /v1/payments` with the mock provider ≤ 300 ms at 50 requests/s for 5 min | M | Locust test on the reference machine (Section 9.3) |
+| NFR-01 | Performance | p95 latency of `POST /v1/payments` with the mock provider ≤ 300 ms at 50 requests/s for 5 min | M | Locust test on the reference machine (Section 9.4) |
 | NFR-02 | Reliability | No duplicate payments under retries; no lost outbound events when the worker or the receiver fails | M | Metrics M2 and M3 equal 0 in the fault-injection test |
 | NFR-03 | Security | API keys hashed; secrets only in environment variables; no card data stored; webhook signatures verified; merchant webhook URLs to private/loopback IP ranges rejected (SSRF, OWASP API7) | M | Security checklist in `docs/security-checklist.md` (OWASP API Top 10 2023) passes; secret-scanning in CI finds nothing |
 | NFR-04 | Durability | Pending notifications survive a restart of the API or worker | M | Kill the worker during delivery → all events are delivered after restart |
@@ -60,13 +60,64 @@ reviews.
 `requires_action | processing → failed`; `requires_action → canceled`.
 All other transitions are illegal. See the state diagram in Section 7.
 
-## 6.5 Traceability (requirement → evidence → test)
+## 6.5 Traceability (requirement → evidence → task → acceptance test)
 
-| Requirement | Evidence (Section 2/3) | Test |
-|---|---|---|
-| FR-03…FR-07 | F1, A1 | `tests/acceptance/test_payments.py` |
-| FR-08, NFR-02 | F1, A2, [S11] | `tests/acceptance/test_idempotency.py` |
-| FR-09 | F2, A4 | `tests/acceptance/test_mock_scenarios.py` |
-| FR-10…FR-13 | F1, A3, F4, [S7] | `tests/acceptance/test_webhooks.py`, fault-injection suite |
-| NFR-01 | [S8] | `tests/load/locustfile.py` |
-| NFR-03 | [G5, G7] | `docs/security-checklist.md` |
+Status on 27.12.2026: **passes** — the test exists and passes; **partly** — the test exists but
+covers only a part of the criterion; **planned** — the test is written together with the task.
+
+| Requirement | Evidence | Task | Acceptance test | Status |
+|---|---|---|---|---|
+| FR-01 | A1 | DIP-22 | `tests/acceptance/test_auth.py` | planned |
+| FR-02 | [G7] | DIP-22 | `test_payments.py::test_requires_api_key` | partly: `401` is tested, foreign payment `404` is not |
+| FR-03 | F1, A1 | DIP-11, DIP-20 | `test_payments.py::test_create_and_get`, `test_invalid_amount_is_rfc9457` | passes (in memory) |
+| FR-04 | F1 | DIP-11, DIP-20 | `test_payments.py::test_create_and_get` | passes (in memory) |
+| FR-05 | — | DIP-20 | `tests/acceptance/test_list_payments.py` | planned |
+| FR-06 | F1 | DIP-11 | `test_payments.py::test_cannot_cancel_succeeded` | partly: only the `409` case |
+| FR-07 | F1, A1 | DIP-27, DIP-28 | `tests/integration/test_providers.py` (`@sandbox`) | planned |
+| FR-08 | F1, A2, [S11] | DIP-11, DIP-23 | `test_idempotency.py` (4 tests) | passes (in memory) |
+| FR-09 | F2, A4 | DIP-12, DIP-24 | `test_mock_scenarios.py` | partly: 4 of 5 scenarios, no webhooks yet |
+| FR-10 | F1, A3 | DIP-25 | `tests/unit/test_signing.py` | partly: signature function only, no HTTP endpoint |
+| FR-11 | A3, F4 | DIP-25 | `tests/integration/test_outbox.py` (duplicates, illegal transition), `test_state_machine.py` | partly: provider status mapping is missing |
+| FR-12 | F4, [S7] | DIP-26 | `test_outbox.py::test_event_changes_status_and_queues_one_signed_notification` | partly: URL registration is missing |
+| FR-13 | A3, F4 | DIP-26 | `test_outbox.py` (4th attempt, 8 attempts) | partly: manual resend is missing |
+| FR-14 | F1 | DIP-11, DIP-29 | `test_payments.py::test_partial_then_full_refund_and_over_refund` | passes (mock only) |
+| FR-15 | — | DIP-20 | `tests/acceptance/test_audit.py` | planned |
+| FR-16, FR-17 | H5 | DIP-30, DIP-31 | `docs/manual-checks.md`, `tests/acceptance/test_csv.py` | planned |
+| FR-18 | — | DIP-21 | `tests/acceptance/test_health.py` | planned |
+| FR-19 | A3 | DIP-36 | `tests/integration/test_reconciliation.py` | planned |
+| FR-20 | — | — | — | Won't |
+| NFR-01 | [S8] | DIP-32 | `tests/load/locustfile.py` | planned run |
+| NFR-02, NFR-04 | F4, [S7] | DIP-23, DIP-26, DIP-32 | `tests/integration/test_fault_injection.py` | partly: notifications pass; idempotency on PostgreSQL is planned |
+| NFR-03 | [G5, G7] | DIP-35 | `docs/security-checklist.md`, `test_signing.py` | partly |
+| NFR-05 | — | DIP-27, DIP-28 | coverage report | partly: coverage is 93%; adding a real second provider is not yet shown |
+| NFR-06 | — | DIP-37 | walkthrough record | planned |
+| NFR-07 | — | DIP-21 | `docker compose run --rm poc` on two systems | partly: compose file is ready, the check on two systems is planned |
+| NFR-08 | — | DIP-26 | log sample | planned |
+
+## 6.6 Prioritised product backlog
+
+The backlog is kept in YouTrack (project DIP, 37 tasks); a snapshot is in
+`project/youtrack-tasks.csv`. Order = MoSCoW priority, then technical dependency.
+
+| Order | Task | Requirements | MoSCoW | Owner | Remaining, h | Sprint |
+|---|---|---|---|---|---|---|
+| 1 | DIP-18 Spike: Stripe test account from Kazakhstan (R1) | FR-07 | M | Adilbek | 2 | S1 |
+| 2 | DIP-19 Spike: PayPal sandbox accounts (R2) | FR-07 | M | Nurbol | 2 | S1 |
+| 3 | DIP-20 PostgreSQL schema and Alembic migrations | FR-03, FR-04, FR-15 | M | Adilbek | 6 | S1 |
+| 4 | DIP-21 Docker Compose and CI | FR-18, NFR-07 | M | Nurbol | 3 | S1 |
+| 5 | DIP-24 Mock provider: asynchronous webhooks | FR-09 | M | Nurbol | 6 | S1 |
+| 6 | DIP-22 Merchant and API key management | FR-01, FR-02 | M | Adilbek | 8 | S2 |
+| 7 | DIP-23 Idempotency on PostgreSQL | FR-08, NFR-02 | M | Adilbek | 8 | S2 |
+| 8 | DIP-25 Webhook ingest: signatures, de-duplication | FR-10, FR-11 | M | Nurbol | 8 | S2 |
+| 9 | DIP-26 Outbox and delivery worker | FR-12, FR-13, NFR-04 | M | Nurbol | 6 | S2 |
+| 10 | DIP-27 Stripe adapter | FR-07, FR-10 | M | Adilbek | 10 | S3 |
+| 11 | DIP-28 PayPal adapter | FR-07, FR-10 | M | Nurbol | 12 | S3 |
+| 12 | DIP-29 Refunds on PostgreSQL with provider calls | FR-14 | M | Adilbek | 6 | S3 |
+| 13 | DIP-32 Fault-injection and load test suite | NFR-01, NFR-02 | M | Nurbol | 10 | S4 |
+| 14 | DIP-33 Baseline client (direct integration) | M5 | M | Nurbol | 8 | S5 |
+| 15 | DIP-34 PayBridge client and M5 measurement | M5 | M | Adilbek | 6 | S5 |
+| 16 | DIP-35 Security checklist and SSRF protection | NFR-03 | M | Adilbek | 6 | S5 |
+| 17 | DIP-30 Admin dashboard | FR-16 | S | Adilbek | 12 | S4 |
+| 18 | DIP-37 Usability walkthrough with 3-5 developers | NFR-06 | S | Nurbol | 4 | S5 |
+| 19 | DIP-31 Reports and CSV export | FR-17 | S | Adilbek | 5 | S6 |
+| 20 | DIP-36 Reconciliation job | FR-19 | C | Nurbol | 6 | S6 |
