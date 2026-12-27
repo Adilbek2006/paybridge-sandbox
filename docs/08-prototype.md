@@ -125,8 +125,26 @@ The dashboard shows key indicators, filters, the payment list, the status timeli
 selected payment with the source of every change, and the delivery history with a
 "Resend" action.
 
-## 8.8 Prototype limitations at this stage
+## 8.8 Proof of concept: verified event → signed notification
 
-- Storage is in memory (PostgreSQL, Alembic migrations — next milestone).
-- Only the mock provider is wired; the Stripe and PayPal adapters are planned tasks.
-- Inbound webhooks and the outbox worker are specified in the contract but not yet implemented.
+`src/paybridge/notifications/` implements the riskiest part of the system on PostgreSQL 16
+(risk R11, ADR-003, ADR-004):
+
+| File | Responsibility |
+|---|---|
+| `signing.py` | Create and verify HMAC-SHA256 signatures, reject requests older than 5 minutes |
+| `ingest.py` | One transaction: event ID, payment status, history row, outbox row |
+| `worker.py` | Deliver due events, retry with back-off, mark as failed after 8 attempts |
+| `schema.sql` | Five tables of the data model |
+
+Run it: `docker compose run --rm poc`. Results are in Section 9.7.
+
+## 8.9 Prototype limitations at this stage
+
+- The REST API still stores payments in memory; the proof of concept uses PostgreSQL. They are joined
+  in DIP-20, DIP-25 and DIP-26.
+- There is no HTTP endpoint `/webhooks/{provider}` yet; the proof of concept calls `ingest.py` directly.
+- Stripe signatures are verified by our function against the documented format; a real event from
+  Stripe has not been received yet. PayPal verification is not implemented.
+- Only the mock provider is connected.
+- The worker does not yet reject private IP addresses (SSRF, DIP-35).

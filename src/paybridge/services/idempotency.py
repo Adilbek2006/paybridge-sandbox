@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """Idempotency store (FR-08). Owner: Adilbek.
 
 Prototype keeps keys in memory guarded by a lock. The production version uses the

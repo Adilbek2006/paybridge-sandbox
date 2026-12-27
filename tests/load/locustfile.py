@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """NFR-01 load test (Locust). Owner: Nurbol.
 Run: locust -f tests/load/locustfile.py --host http://localhost:8000 -u 50 -r 10 -t 5m --headless
 """

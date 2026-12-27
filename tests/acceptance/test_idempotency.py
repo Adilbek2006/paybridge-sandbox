@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """FR-08 / NFR-02: no duplicate payments under retries. Owner: Adilbek."""
 from concurrent.futures import ThreadPoolExecutor
 

@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """Port for payment providers (NFR-05). Owner: Adilbek (interface)."""
 from dataclasses import dataclass
 from typing import Protocol

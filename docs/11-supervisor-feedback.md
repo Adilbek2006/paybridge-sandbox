@@ -15,6 +15,7 @@ with the team's decision and a link to the resulting change.
 | # | Deliverable | Supervisor's comment | Decision | Resulting change | YouTrack |
 |---|---|---|---|---|---|
 | 1 | Materials for the first submission (meeting 1) | "All points accepted. At this moment all done properly." | Accepted. The team continues with the plan in Section 10; the next review is at Milestone 1 (21.11.2026). | None required | DIP-15 |
+| 2 | Thesis and preparation for the first pre-defense (23.01.2027) | Thesis: introduction, 3 chapters (theory, work process, results), conclusion; 3–7 clear tasks; every technology choice is justified. All AI use must be declared, and AI-generated code must be marked in comments. (Notes of the team, not a quotation) | Accepted | Comments `AI-assisted` in the source files; `docs/ai-log.md` completed; pre-defense added to the plan (Section 10.4) | DIP-15 |
 
 Further comments from the next review meetings and from PR reviews will be added to this
 table.
@@ -30,3 +31,6 @@ table.
 4. Are the evaluation metrics and the direct-integration baseline (Section 9) convincing?
 5. Should a Kazakhstani payment provider be added as a stretch goal?
 6. Progress of the user interviews (Section 2.3).
+7. Confirmation of the national legal requirements (Section 12.3).
+8. The new schedule: internal targets MS1 and MS2 were missed (Section 10.4).
+9. Thesis: one text for both students or two, language, length, limits for similarity and AI text, date of the review.

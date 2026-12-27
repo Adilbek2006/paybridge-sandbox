@@ -21,7 +21,7 @@ entity api_keys {
   revoked_at : timestamptz
 }
 entity payments {
-  *id : uuid
+  *id : text (pay_…)
   --
   merchant_id : uuid <<FK>>
   provider : text
@@ -36,7 +36,7 @@ entity payments {
 entity refunds {
   *id : uuid
   --
-  payment_id : uuid <<FK>>
+  payment_id : text <<FK>>
   amount : bigint
   status : text
   provider_refund_id : text
@@ -44,7 +44,7 @@ entity refunds {
 entity status_history {
   *id : bigserial
   --
-  payment_id : uuid <<FK>>
+  payment_id : text <<FK>>
   from_status : text
   to_status : text
   source : text
@@ -62,19 +62,19 @@ entity idempotency_keys {
 entity provider_events {
   *provider + event_id <<PK>>
   --
-  payment_id : uuid
+  payment_id : text
   type : text
   payload : jsonb
-  verified : bool
+  outcome : text
   received_at
 }
 entity outbox_events {
-  *id : uuid
+  *id : text (evt_…)
   --
   merchant_id : uuid
-  payment_id : uuid
+  payment_id : text
   type : text
-  payload : jsonb
+  payload : text (signed bytes)
   status : text
   attempts : int
   next_attempt_at
@@ -82,7 +82,7 @@ entity outbox_events {
 entity delivery_attempts {
   *id : bigserial
   --
-  outbox_event_id : uuid <<FK>>
+  outbox_event_id : text <<FK>>
   http_status : int
   latency_ms : int
   error : text

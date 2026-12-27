@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """Payment service (FR-03…FR-07, FR-14). Owner: Adilbek."""
 import secrets
 import string

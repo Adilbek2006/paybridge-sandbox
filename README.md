@@ -1,4 +1,4 @@
-﻿# PayBridge
+# PayBridge
 
 Diploma project — REST API service for payment system integration (sandbox environment).
 
@@ -31,7 +31,7 @@ Supervisor: Kamila Islyamovna Tanyrbergenova, Senior Lecturer
 
 All sections are listed in [docs/00-index.md](docs/00-index.md): charter, proposal, relevance
 evidence, literature review, existing systems, technology comparison, requirements,
-architecture, verification plan. AI use is disclosed in [docs/ai-use-statement.md](docs/ai-use-statement.md).
+architecture, verification plan, project plan and risks, standards check. AI use is disclosed in [docs/ai-use-statement.md](docs/ai-use-statement.md).
 
 ## Project management
 
@@ -48,3 +48,16 @@ uvicorn paybridge.main:app --reload
 ```
 
 API docs available at http://localhost:8000/docs
+
+## Tests and proof of concept
+
+```bash
+docker compose run --rm poc     # 1000 notifications, 30% failures, worker killed twice
+docker compose down             # remove the test database before the next run
+
+docker compose up -d db
+pip install -e ".[dev]"
+export TEST_DATABASE_URL=postgresql://paybridge:paybridge@localhost:5432/paybridge
+# PowerShell: $env:TEST_DATABASE_URL="postgresql://paybridge:paybridge@localhost:5432/paybridge"
+pytest
+```

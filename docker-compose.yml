@@ -1,0 +1,30 @@
+# AI-assisted: Claude Opus 5.6 (Anthropic), 27.12.2026. See docs/ai-log.md
+# Local sandbox. The password is for this throwaway database only.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: paybridge
+      POSTGRES_PASSWORD: paybridge
+      POSTGRES_DB: paybridge
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paybridge"]
+      interval: 2s
+      retries: 20
+
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Fault-injection proof of concept: docker compose run --rm poc
+  poc:
+    build: .
+    profiles: ["poc"]
+    environment:
+      DATABASE_URL: postgresql://paybridge:paybridge@db:5432/paybridge
+    command: ["python", "scripts/poc_fault_injection.py", "--events", "1000"]
+    depends_on:
+      db: { condition: service_healthy }

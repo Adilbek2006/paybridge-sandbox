@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """RFC 9457 problem responses."""
 from fastapi.responses import JSONResponse
 

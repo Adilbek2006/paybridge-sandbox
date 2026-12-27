@@ -1,3 +1,4 @@
+# AI-assisted: Claude (Anthropic), October 2026. See docs/ai-log.md
 """Unified payment state machine (FR-11). Owner: Adilbek."""
 from enum import Enum
 

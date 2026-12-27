@@ -1,0 +1,33 @@
+@startuml deployment
+title PayBridge — Deployment Diagram (docker compose)
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+left to right direction
+
+node "Developer laptop / CI runner" {
+  node "Docker Compose network" {
+    node "api container\npython:3.12-slim" as ApiC {
+      artifact "Uvicorn + FastAPI\npaybridge.main" as Api
+    }
+    node "worker container\nsame image" as WorkerC {
+      artifact "paybridge.notifications\n.worker" as Worker
+    }
+    node "db container\npostgres:16-alpine" as DbC {
+      database "paybridge" as Db
+    }
+  }
+}
+cloud "Internet" {
+  node "Stripe test mode" as Stripe
+  node "PayPal sandbox" as PayPal
+  node "Merchant endpoint" as Merchant
+}
+
+Api --> Db : SQL, 5432
+Worker --> Db : SQL, 5432\nFOR UPDATE SKIP LOCKED
+Api --> Stripe : HTTPS
+Api --> PayPal : HTTPS
+Stripe --> Api : webhook through tunnel\n(Stripe CLI), 8000
+PayPal --> Api : webhook through\ntunnel, 8000
+Worker --> Merchant : signed POST, HTTPS
+@enduml
